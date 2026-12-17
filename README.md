@@ -1,3 +1,33 @@
+## Prerequisites
+
+- Python 3.12+
+- Docker Desktop
+- OpenAI API key with access to Vector Stores
+- Git
+
+## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/tuananhjenbe/ai-assistant.git
+cd ai-assistant
+```
+
+Create a `.env` file from the sample:
+
+```bash
+cp .env.sample .env
+```
+
+Add your OpenAI API key to `.env`:
+
+```env
+API_KEY=your_openai_api_key
+```
+
+Do not commit `.env` or expose your API key.
+
 ## Running with Docker
 
 Run the scraper and vector-store upload from the repository root:
