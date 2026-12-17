@@ -1,4 +1,3 @@
-
 ## Running with Docker
 
 Run the scraper and vector-store upload from the repository root:
@@ -7,10 +6,9 @@ Run the scraper and vector-store upload from the repository root:
 docker compose run --build --rm assistant
 ```
 
-Docker Compose mounts `data/` and `vector_store_id.txt` from the host, so the
-article manifest and Vector Store ID survive when the container is removed.
-The first run with these mounts uploads all articles and writes the manifest;
-subsequent runs skip unchanged articles.
+Docker Compose mounts the local `data/` directory to `/app/data`, allowing the article manifest, Vector Store ID, and downloaded articles to persist when the container is removed.
+
+The application uses SHA-256 hashes to detect new or updated articles. Unchanged articles are skipped, while new or updated content is chunked and uploaded to the existing Vector Store.
 
 ## Chunking Strategy
 
@@ -21,13 +19,13 @@ For vector store ingestion, each article is split locally into chunks of approxi
 - Chunk size: 650 tokens.
 - Chunk overlap: 0 tokens.
 - Each chunk is saved as a separate Markdown file.
-- OpenAI uses static chunking with a maximum of 800 tokens and 0 overlap. Since each uploaded file is already below this limit, each file represents one embedded chunk.
+- OpenAI uses static chunking with a maximum of 800 tokens and 0 overlap. Since each uploaded file is below this limit, each file represents one embedded chunk.
 
-This approach gives us explicit control over chunk creation and allows us to log the number of chunks submitted and successfully embedded.
+This approach provides explicit control over chunk creation and allows the application to log the number of chunks submitted and successfully embedded.
 
 ### Embedding Log
 
-Latest successful run:
+Latest successful initial upload:
 
 | Metric | Result |
 |---|---:|
@@ -37,3 +35,16 @@ Latest successful run:
 | Chunks embedded successfully | 150 |
 | Failed chunks | 0 |
 | Batch status | completed |
+
+### Incremental Update Log
+
+Latest successful Railway run:
+
+| Metric | Result |
+|---|---:|
+| Articles fetched | 30 |
+| Added | 0 |
+| Updated | 0 |
+| Skipped | 30 |
+| Old chunks removed | 0 |
+| Cron Job status | EXITED |
