@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent
 ARTICLES_DIR = BASE_DIR / "data" / "articles"
 CHUNKS_DIR = BASE_DIR / "data" / "chunks"
 MANIFEST_FILE = BASE_DIR / "data" / "article_manifest.json"
-VECTOR_STORE_ID_FILE = BASE_DIR / "vector_store_id.txt"
+VECTOR_STORE_ID_FILE = BASE_DIR / "data" / "vector_store_id.txt"
 
 CHUNK_SIZE = 650
 ENCODING_NAME = "cl100k_base"

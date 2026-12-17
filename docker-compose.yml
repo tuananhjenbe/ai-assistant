@@ -1,3 +1,4 @@
+
 services:
   assistant:
     build: .
@@ -5,4 +6,3 @@ services:
       - .env
     volumes:
       - ./data:/app/data
-      - ./vector_store_id.txt:/app/vector_store_id.txt
