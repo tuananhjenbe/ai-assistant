@@ -12,7 +12,7 @@ __pycache__/
 # Generated data
 data/
 logs/
-vector_store_id.txt
+/vector_store_id.txt
 
 # Temporary files
 *.tmp
