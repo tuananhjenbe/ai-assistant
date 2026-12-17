@@ -1,0 +1,8 @@
+services:
+  assistant:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./vector_store_id.txt:/app/vector_store_id.txt
