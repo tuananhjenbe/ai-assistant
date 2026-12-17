@@ -48,3 +48,16 @@ Latest successful Railway run:
 | Skipped | 30 |
 | Old chunks removed | 0 |
 | Cron Job status | EXITED |
+## Screenshots
+
+### OptiBot Test
+
+![OptiBot Test](screenshots/optisignbot-test.png)
+
+## Daily Job Logs
+
+The scraper runs daily at 02:00 UTC using Railway Cron.
+
+- Schedule: `0 2 * * *`
+- Platform: Railway
+- [View Railway Job Logs](https://railway.com/project/822542ab-52a0-4199-aaf4-4dd914ebfb56/service/03b5fb8e-4b19-4a14-b667-58ba6e734429?environmentId=1d214dd9-1458-49a5-87ed-d238d1bde50d&id=af68821a-2804-4c9f-a8e1-447933d69482)
