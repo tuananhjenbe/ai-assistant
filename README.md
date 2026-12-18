@@ -82,7 +82,7 @@ Latest successful Railway run:
 
 ### YouTube Query (No Relevant Documentation)
 
-![YouTube Query](screenshots/optibot-youtube.png)
+![YouTube Query](screenshots/youtube.png)
 
 ### Microsoft Teams Rooms Query
 
