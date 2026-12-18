@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import shutil
+import os
 
 from scraper.zendesk import get_all_articles
 from scraper.converter import convert_to_markdown
@@ -23,17 +24,24 @@ def initialize_persistent_data():
     manifest_exists = MANIFEST_FILE.exists()
     vector_store_exists = VECTOR_STORE_ID_FILE.exists()
 
-    # Both files already exist: preserve the persistent data.
+    # Persistent data already exists: preserve it.
     if manifest_exists and vector_store_exists:
         print("Persistent data already initialized.")
         return
 
-    # Only one file exists: stop to avoid mixing different states.
+    # Only one file exists: stop to avoid inconsistent state.
     if manifest_exists or vector_store_exists:
         raise RuntimeError(
             "Incomplete persistent data. "
             "Check article_manifest.json and vector_store_id.txt."
         )
+
+    # Only initialize from seed when explicitly enabled.
+    use_seed = os.getenv("INITIALIZE_FROM_SEED", "false").lower() == "true"
+
+    if not use_seed:
+        print("No persistent data found. A new Vector Store will be created.")
+        return
 
     seed_manifest = SEED_DIR / "article_manifest.json"
     seed_vector_store_id = SEED_DIR / "vector_store_id.txt"

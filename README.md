@@ -80,9 +80,17 @@ Latest successful Railway run:
 | Cron Job status | EXITED |
 ## Screenshots
 
-### OptiBot Test
+### YouTube Query (No Relevant Documentation)
 
-![OptiBot Test](screenshots/optisignbot-test.png)
+![YouTube Query](screenshots/optibot-youtube.png)
+
+### Microsoft Teams Rooms Query
+
+![Microsoft Teams Rooms Response](screenshots/opti_team1.png)
+
+![Microsoft Teams Rooms Response - Continued](screenshots/opti_team3.png)
+
+![Microsoft Teams Rooms Response - Continued](screenshots/opti_team2.png)
 
 ## Daily Job Logs
 
